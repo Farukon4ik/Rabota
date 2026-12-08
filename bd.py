@@ -9,20 +9,22 @@ def get_connection():
     return sqlite3.connect(DB_PATH)
 
 def find_user(login, password):
-    """Ищет пользователя по логину и паролю.
-    Возвращает имя, если нашёл. Иначе None."""
+    """
+    Ищет пользователя по логину и паролю.
+    Возвращает (name, role) если нашёл, иначе None.
+    """
     conn = get_connection()
     cursor = conn.cursor()
 
     cursor.execute(
-        'SELECT name FROM users WHERE login = ? AND password = ?',
+        'SELECT name, role FROM users WHERE login = ? AND password = ?',
         (login, password)
     )
 
-    row = cursor.fetchone()  # берёт одну строку
+    row = cursor.fetchone()
     conn.close()
 
     if row:
-        return row[0]  # имя пользователя
+        return row   # вернёт кортеж (name, role)
     else:
         return None
